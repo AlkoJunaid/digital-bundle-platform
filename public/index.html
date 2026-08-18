@@ -10,45 +10,77 @@
 <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <h1>The Bundle Counter</h1>
-      <p id="mode-banner" class="banner">Loading…</p>
+  <header class="site-header">
+    <div class="header-inner nav-inner">
+      <a href="/" class="wordmark">The Bundle Counter</a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/store.html">Store</a>
+        <a href="/account.html">Account</a>
+      </nav>
+      <div id="auth-area" class="auth-area"></div>
     </div>
   </header>
 
-  <main>
-    <section class="catalog-column">
-      <h2 class="eyebrow">Gift Cards</h2>
-      <div id="catalog-giftcards" class="catalog"></div>
-
-      <h2 class="eyebrow eyebrow-spaced">Mobile Top-up</h2>
-      <div id="catalog-topups" class="catalog"></div>
-    </section>
-
-    <aside class="receipt">
-      <div class="receipt-body">
-        <h2 class="receipt-title">Your Order</h2>
-        <div class="receipt-rule"></div>
-        <ul id="cart-items"></ul>
-        <div class="receipt-rule"></div>
-        <p class="total">TOTAL <span class="dots"></span> $<span id="cart-total">0.00</span></p>
-
-        <div id="phone-fields" class="phone-fields" style="display:none;">
-          <label>Top-up recipient number</label>
-          <div class="phone-row">
-            <input id="phone-country-code" type="text" placeholder="+960" maxlength="5" />
-            <input id="phone-number" type="text" placeholder="7712345" />
-          </div>
-        </div>
-
-        <div id="paypal-button-container"></div>
-        <p id="result" class="result"></p>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Gift cards &amp; top-ups, one checkout</p>
+        <h1>Pick your cards.<br>Pay once.<br>Redeem instantly.</h1>
+        <p class="hero-sub">Amazon, Steam, Netflix, Spotify and more — bundled into a single PayPal checkout, with codes delivered straight to your account.</p>
+        <a href="/store.html" class="cta-btn">Browse the store →</a>
       </div>
-      <div class="receipt-tear"></div>
-    </aside>
-  </main>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-8 170 130)">
+            <rect x="60" y="60" width="180" height="112" rx="14" fill="#1B2838"/>
+            <line x1="60" y1="132" x2="240" y2="132" stroke="#F5F2EA" stroke-width="2" stroke-dasharray="4 5" opacity="0.5"/>
+            <circle cx="60" cy="132" r="7" fill="#F5F2EA"/>
+            <circle cx="240" cy="132" r="7" fill="#F5F2EA"/>
+          </g>
+          <g transform="rotate(4 170 130)">
+            <rect x="90" y="40" width="180" height="112" rx="14" fill="#E50914"/>
+            <line x1="90" y1="112" x2="270" y2="112" stroke="#F5F2EA" stroke-width="2" stroke-dasharray="4 5" opacity="0.5"/>
+            <circle cx="90" cy="112" r="7" fill="#F5F2EA"/>
+            <circle cx="270" cy="112" r="7" fill="#F5F2EA"/>
+          </g>
+          <g transform="rotate(-2 170 130)">
+            <rect x="70" y="20" width="180" height="112" rx="14" fill="#FFFDF8" stroke="#E4DFD2" stroke-width="1.5"/>
+            <line x1="70" y1="92" x2="250" y2="92" stroke="#E4DFD2" stroke-width="2" stroke-dasharray="4 5"/>
+            <circle cx="70" cy="92" r="7" fill="#F5F2EA" stroke="#E4DFD2"/>
+            <circle cx="250" cy="92" r="7" fill="#F5F2EA" stroke="#E4DFD2"/>
+            <circle cx="98" cy="46" r="16" fill="#FF9900"/>
+            <text x="98" y="51" font-family="Fraunces, serif" font-size="14" fill="#1B1B29" text-anchor="middle" font-weight="600">A</text>
+            <text x="130" y="52" font-family="Fraunces, serif" font-size="15" fill="#1B1B29" font-weight="600">Amazon</text>
+            <text x="130" y="112" font-family="Fraunces, serif" font-size="22" fill="#1B1B29" font-weight="600">$50.00</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
 
-  <script src="/app.js"></script>
+  <section class="how-it-works">
+    <div class="how-inner">
+      <div class="how-step">
+        <span class="how-num">Browse</span>
+        <p>Pick any mix of gift cards and top-ups, in whatever denominations you need.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-num">Pay</span>
+        <p>One PayPal checkout for the whole order, however many cards are in it.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-num">Redeem</span>
+        <p>Codes are issued instantly and saved to your account for whenever you need them.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>The Bundle Counter — sign in with Google, no passwords stored.</p>
+  </footer>
+
+  <script src="/auth.js"></script>
+  <script src="/home.js"></script>
 </body>
 </html>

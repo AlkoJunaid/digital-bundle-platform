@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Store — The Bundle Counter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner nav-inner">
+      <a href="/" class="wordmark">The Bundle Counter</a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/store.html" class="active">Store</a>
+        <a href="/account.html">Account</a>
+      </nav>
+      <div id="auth-area" class="auth-area"></div>
+    </div>
+    <p id="mode-banner" class="banner banner-inline">Loading…</p>
+  </header>
+
+  <main>
+    <section class="catalog-column">
+      <h2 class="eyebrow">Gift Cards</h2>
+      <div id="catalog-giftcards" class="catalog"></div>
+
+      <h2 class="eyebrow eyebrow-spaced">Mobile Top-up</h2>
+      <div id="catalog-topups" class="catalog"></div>
+    </section>
+
+    <aside class="receipt">
+      <div class="receipt-body">
+        <h2 class="receipt-title">Your Order</h2>
+        <div class="receipt-rule"></div>
+        <ul id="cart-items"></ul>
+        <div class="receipt-rule"></div>
+        <p class="total">TOTAL <span class="dots"></span> $<span id="cart-total">0.00</span></p>
+
+        <div id="phone-fields" class="phone-fields" style="display:none;">
+          <label>Top-up recipient number</label>
+          <div class="phone-row">
+            <input id="phone-country-code" type="text" placeholder="+960" maxlength="5" />
+            <input id="phone-number" type="text" placeholder="7712345" />
+          </div>
+        </div>
+
+        <div id="checkout-area"></div>
+        <p id="result" class="result"></p>
+      </div>
+      <div class="receipt-tear"></div>
+    </aside>
+  </main>
+
+  <script src="/auth.js"></script>
+  <script src="/store.js"></script>
+</body>
+</html>
