@@ -1,118 +1,281 @@
+:root {
+  --bg: #F5F2EA;
+  --surface: #FFFDF8;
+  --ink: #1B1B29;
+  --header: #14162B;
+  --accent: #C9962C;
+  --accent-deep: #9C7419;
+  --muted: #6B6858;
+  --hairline: #E4DFD2;
+  --success: #2F6B4F;
+  --success-bg: #E6F2EA;
+  --error: #9C3B3B;
+  --error-bg: #FBEAEA;
+}
+
 * { box-sizing: border-box; }
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   margin: 0;
-  background: #f7f7f8;
-  color: #1a1a1a;
+  background: var(--bg);
+  color: var(--ink);
 }
+
+h1, h2, .total, .price {
+  font-family: 'Fraunces', serif;
+}
+
 header {
-  background: #1a1a2e;
-  color: white;
-  padding: 24px 32px;
+  background: var(--header);
+  color: #F5F2EA;
 }
-header h1 { margin: 0 0 8px; font-size: 24px; }
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 32px 24px;
+}
+header h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.2px;
+}
 .banner {
-  font-size: 13px;
-  color: #a0a0c0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #B9B6D6;
   margin: 0;
-  font-family: monospace;
+  letter-spacing: 0.2px;
 }
+
 main {
   display: flex;
-  gap: 24px;
+  gap: 28px;
   padding: 32px;
   max-width: 1100px;
   margin: 0 auto;
   align-items: flex-start;
 }
 
-@media (max-width: 720px) {
-  header { padding: 20px; }
-  main {
-    flex-direction: column;
-    padding: 16px;
-    gap: 16px;
-  }
-  .catalog {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 12px;
-    width: 100%;
-  }
-  .cart {
-    width: 100%;
-    position: static;
-  }
+.catalog-column { flex: 2; min-width: 0; }
+
+.eyebrow {
+  font-size: 13px;
+  font-family: 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  margin: 0 0 14px;
+  font-weight: 500;
 }
+.eyebrow-spaced { margin-top: 32px; }
 
 .catalog {
-  flex: 2;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
-.product-card {
-  background: white;
-  border-radius: 10px;
-  padding: 16px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+
+/* ---- Voucher card: styled like a real perforated gift card ---- */
+.voucher-card {
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(27,27,41,0.06), 0 4px 14px rgba(27,27,41,0.05);
+  border: 1px solid var(--hairline);
 }
-.product-card h3 { margin: 0 0 4px; font-size: 16px; }
-.brand { color: #777; font-size: 13px; margin: 0 0 8px; }
-.price { font-weight: 600; font-size: 18px; margin: 0 0 12px; }
-.add-btn {
-  width: 100%;
-  padding: 8px;
-  background: #1a1a2e;
+.voucher-main {
+  padding: 18px 18px 16px;
+  position: relative;
+}
+.voucher-brand-chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: 'Fraunces', serif;
+  margin-bottom: 12px;
 }
-.add-btn:hover { background: #2a2a4e; }
-.cart {
+.voucher-main h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+}
+.voucher-brand-name {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* the perforated tear line between card body and price stub */
+.voucher-perf {
+  position: relative;
+  border-top: 2px dashed var(--hairline);
+  margin: 0 2px;
+}
+.voucher-perf::before,
+.voucher-perf::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  background: var(--bg);
+  border-radius: 50%;
+}
+.voucher-perf::before { left: -9px; }
+.voucher-perf::after { right: -9px; }
+
+.voucher-stub {
+  padding: 14px 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.voucher-price {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.add-btn {
+  padding: 8px 14px;
+  background: var(--header);
+  color: #F5F2EA;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.add-btn:hover { background: #24273f; }
+.add-btn:active { transform: translateY(1px); }
+
+/* ---- Receipt-style cart ---- */
+.receipt {
   flex: 1;
-  background: white;
-  border-radius: 10px;
-  padding: 20px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  min-width: 280px;
   position: sticky;
   top: 20px;
 }
-.cart h2 { margin-top: 0; font-size: 18px; }
-#cart-items { list-style: none; padding: 0; margin: 0 0 12px; }
+.receipt-body {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  padding: 22px 22px 26px;
+  box-shadow: 0 1px 2px rgba(27,27,41,0.06), 0 4px 14px rgba(27,27,41,0.05);
+}
+.receipt-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.receipt-rule {
+  border-top: 1px dashed var(--hairline);
+  margin: 14px 0;
+}
+#cart-items { list-style: none; padding: 0; margin: 0; }
 #cart-items li {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid #eee;
-  font-size: 14px;
+  gap: 8px;
+  padding: 6px 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
 }
 .remove-btn {
   background: none;
   border: none;
-  color: #c00;
+  color: var(--error);
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
+  padding: 0 0 0 6px;
 }
-.total { font-weight: 600; font-size: 16px; }
-.phone-fields { margin: 12px 0; }
-.phone-fields label { font-size: 13px; color: #555; display: block; margin-bottom: 6px; }
+.empty-cart {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 8px 0;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 4px 0 18px;
+}
+.total .dots { flex: 0; }
+
+.phone-fields { margin: 0 0 16px; }
+.phone-fields label {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+}
 .phone-row { display: flex; gap: 8px; }
 .phone-row input {
-  padding: 8px;
-  border: 1px solid #ddd;
+  padding: 9px 10px;
+  border: 1px solid var(--hairline);
   border-radius: 6px;
   font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
 }
 #phone-country-code { width: 70px; }
 #phone-number { flex: 1; }
+
 .result {
   white-space: pre-line;
   font-size: 13px;
-  margin-top: 12px;
-  padding: 10px;
-  border-radius: 6px;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: 'IBM Plex Mono', monospace;
 }
-.result.success { background: #e6f7ed; color: #16643f; }
-.result.error { background: #fdecec; color: #9c1f1f; }
+.result.success { background: var(--success-bg); color: var(--success); }
+.result.error { background: var(--error-bg); color: var(--error); }
+.result:empty { display: none; padding: 0; margin: 0; }
+
+/* the torn receipt-paper edge -- signature element */
+.receipt-tear {
+  height: 14px;
+  background:
+    linear-gradient(135deg, var(--surface) 50%, transparent 50%) 0 0 / 16px 16px repeat-x,
+    linear-gradient(-135deg, var(--surface) 50%, transparent 50%) 0 0 / 16px 16px repeat-x;
+  filter: drop-shadow(0 2px 1px rgba(27,27,41,0.05));
+}
+
+#paypal-button-container:empty { margin-top: 0; }
+
+@media (max-width: 720px) {
+  .header-inner { padding: 22px 20px 20px; }
+  main {
+    flex-direction: column;
+    padding: 16px;
+    gap: 20px;
+  }
+  .catalog {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+  .receipt {
+    width: 100%;
+    position: static;
+  }
+}

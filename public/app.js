@@ -20,26 +20,44 @@ async function init() {
 
 function renderModeBanner(source, liveMode) {
   const banner = document.getElementById('mode-banner');
-  const paypalMode = liveMode.paypal ? 'PayPal: live' : 'PayPal: demo mode (no keys yet)';
-  const reloadlyMode = liveMode.reloadly ? 'Fulfillment: live' : 'Fulfillment: demo mode (no keys yet)';
-  banner.textContent = `Catalog: ${source} · ${paypalMode} · ${reloadlyMode}`;
+  const paypalMode = liveMode.paypal ? 'paypal: live' : 'paypal: demo';
+  const reloadlyMode = liveMode.reloadly ? 'fulfillment: live' : 'fulfillment: demo';
+  banner.textContent = `catalog: ${source} · ${paypalMode} · ${reloadlyMode}`;
+}
+
+function initials(brand) {
+  return brand
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+function voucherCardHtml(p) {
+  return `
+    <div class="voucher-card">
+      <div class="voucher-main">
+        <div class="voucher-brand-chip" style="background:${p.accent || '#6B6858'}">${initials(p.brand)}</div>
+        <h3>${p.name}</h3>
+        <p class="voucher-brand-name">${p.brand}</p>
+      </div>
+      <div class="voucher-perf"></div>
+      <div class="voucher-stub">
+        <span class="voucher-price">$${p.price.toFixed(2)}</span>
+        <button data-id="${p.id}" class="add-btn">Add</button>
+      </div>
+    </div>`;
 }
 
 function renderCatalog() {
-  const el = document.getElementById('catalog');
-  el.innerHTML = state.products
-    .map(
-      (p) => `
-      <div class="product-card">
-        <h3>${p.name}</h3>
-        <p class="brand">${p.brand}</p>
-        <p class="price">$${p.price.toFixed(2)}</p>
-        <button data-id="${p.id}" class="add-btn">Add to cart</button>
-      </div>`
-    )
-    .join('');
+  const giftcards = state.products.filter((p) => p.type === 'giftcard');
+  const topups = state.products.filter((p) => p.type === 'topup');
 
-  el.querySelectorAll('.add-btn').forEach((btn) => {
+  document.getElementById('catalog-giftcards').innerHTML = giftcards.map(voucherCardHtml).join('');
+  document.getElementById('catalog-topups').innerHTML = topups.map(voucherCardHtml).join('');
+
+  document.querySelectorAll('.add-btn').forEach((btn) => {
     btn.addEventListener('click', () => addToCart(btn.dataset.id));
   });
 }
@@ -65,14 +83,18 @@ function renderCart() {
   const list = document.getElementById('cart-items');
   const entries = Object.entries(state.cart);
 
-  list.innerHTML = entries
-    .map(([id, qty]) => {
-      const p = state.products.find((p) => p.id === id);
-      if (!p) return '';
-      return `<li>${p.name} x${qty} — $${(p.price * qty).toFixed(2)}
-        <button data-id="${id}" class="remove-btn">✕</button></li>`;
-    })
-    .join('');
+  if (entries.length === 0) {
+    list.innerHTML = '<li class="empty-cart">Nothing in your order yet.</li>';
+  } else {
+    list.innerHTML = entries
+      .map(([id, qty]) => {
+        const p = state.products.find((p) => p.id === id);
+        if (!p) return '';
+        return `<li>${p.name} x${qty} — $${(p.price * qty).toFixed(2)}
+          <button data-id="${id}" class="remove-btn">✕</button></li>`;
+      })
+      .join('');
+  }
 
   list.querySelectorAll('.remove-btn').forEach((btn) => {
     btn.addEventListener('click', () => removeFromCart(btn.dataset.id));
@@ -86,7 +108,6 @@ function renderCart() {
   });
   document.getElementById('phone-fields').style.display = hasTopup ? 'block' : 'none';
 
-  // Re-render PayPal buttons since the amount (or phone requirement) changed
   renderPaypalButtons();
 }
 
@@ -98,7 +119,7 @@ function getPhoneInfo() {
 }
 
 function loadPaypalSdk() {
-  const clientId = state.config.paypalClientId || 'sb'; // 'sb' = PayPal's public sandbox test id
+  const clientId = state.config.paypalClientId || 'sb';
   const script = document.createElement('script');
   script.src = `https://www.paypal.com/sdk/js?client-id=${clientId}&currency=USD`;
   script.onload = renderPaypalButtons;
@@ -158,4 +179,5 @@ function showResult(result) {
   el.className = 'result success';
 }
 
+renderCart();
 init();

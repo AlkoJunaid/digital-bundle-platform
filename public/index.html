@@ -3,33 +3,49 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Digital Bundle Store</title>
+<title>The Bundle Counter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header>
-    <h1>Digital Bundle Store</h1>
-    <p id="mode-banner" class="banner">Loading...</p>
+    <div class="header-inner">
+      <h1>The Bundle Counter</h1>
+      <p id="mode-banner" class="banner">Loading…</p>
+    </div>
   </header>
 
   <main>
-    <section id="catalog" class="catalog"></section>
+    <section class="catalog-column">
+      <h2 class="eyebrow">Gift Cards</h2>
+      <div id="catalog-giftcards" class="catalog"></div>
 
-    <aside class="cart">
-      <h2>Your Cart</h2>
-      <ul id="cart-items"></ul>
-      <p class="total">Total: $<span id="cart-total">0.00</span></p>
+      <h2 class="eyebrow eyebrow-spaced">Mobile Top-up</h2>
+      <div id="catalog-topups" class="catalog"></div>
+    </section>
 
-      <div id="phone-fields" class="phone-fields" style="display:none;">
-        <label>Top-up recipient phone number</label>
-        <div class="phone-row">
-          <input id="phone-country-code" type="text" placeholder="+960" maxlength="5" />
-          <input id="phone-number" type="text" placeholder="7712345" />
+    <aside class="receipt">
+      <div class="receipt-body">
+        <h2 class="receipt-title">Your Order</h2>
+        <div class="receipt-rule"></div>
+        <ul id="cart-items"></ul>
+        <div class="receipt-rule"></div>
+        <p class="total">TOTAL <span class="dots"></span> $<span id="cart-total">0.00</span></p>
+
+        <div id="phone-fields" class="phone-fields" style="display:none;">
+          <label>Top-up recipient number</label>
+          <div class="phone-row">
+            <input id="phone-country-code" type="text" placeholder="+960" maxlength="5" />
+            <input id="phone-number" type="text" placeholder="7712345" />
+          </div>
         </div>
-      </div>
 
-      <div id="paypal-button-container"></div>
-      <p id="result" class="result"></p>
+        <div id="paypal-button-container"></div>
+        <p id="result" class="result"></p>
+      </div>
+      <div class="receipt-tear"></div>
     </aside>
   </main>
 

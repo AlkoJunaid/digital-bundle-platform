@@ -24,10 +24,16 @@ const hasWebhookId = Boolean(
 );
 
 const MOCK_CATALOG = [
-  { id: 'gc-amazon-25', type: 'giftcard', name: 'Amazon Gift Card', denomination: 25, price: 25.0, brand: 'Amazon' },
-  { id: 'gc-steam-20', type: 'giftcard', name: 'Steam Wallet Code', denomination: 20, price: 20.0, brand: 'Steam' },
-  { id: 'gc-google-15', type: 'giftcard', name: 'Google Play Gift Card', denomination: 15, price: 15.0, brand: 'Google Play' },
-  { id: 'topup-generic-10', type: 'topup', name: 'Mobile Top-up', denomination: 10, price: 10.0, brand: 'Any Carrier' },
+  { id: 'gc-amazon-25', type: 'giftcard', name: 'Amazon Gift Card', denomination: 25, price: 25.0, brand: 'Amazon', accent: '#FF9900' },
+  { id: 'gc-steam-20', type: 'giftcard', name: 'Steam Wallet Code', denomination: 20, price: 20.0, brand: 'Steam', accent: '#1B2838' },
+  { id: 'gc-google-15', type: 'giftcard', name: 'Google Play Gift Card', denomination: 15, price: 15.0, brand: 'Google Play', accent: '#00A94F' },
+  { id: 'gc-playstation-20', type: 'giftcard', name: 'PlayStation Store Card', denomination: 20, price: 20.0, brand: 'PlayStation', accent: '#0070D1' },
+  { id: 'gc-xbox-25', type: 'giftcard', name: 'Xbox Gift Card', denomination: 25, price: 25.0, brand: 'Xbox', accent: '#107C10' },
+  { id: 'gc-netflix-30', type: 'giftcard', name: 'Netflix Gift Card', denomination: 30, price: 30.0, brand: 'Netflix', accent: '#E50914' },
+  { id: 'gc-spotify-10', type: 'giftcard', name: 'Spotify Gift Card', denomination: 10, price: 10.0, brand: 'Spotify', accent: '#1DB954' },
+  { id: 'gc-apple-25', type: 'giftcard', name: 'Apple Gift Card', denomination: 25, price: 25.0, brand: 'Apple', accent: '#555555' },
+  { id: 'topup-generic-10', type: 'topup', name: 'Mobile Top-up', denomination: 10, price: 10.0, brand: 'Any Carrier', accent: '#6B6858' },
+  { id: 'topup-generic-25', type: 'topup', name: 'Mobile Top-up', denomination: 25, price: 25.0, brand: 'Any Carrier', accent: '#6B6858' },
 ];
 
 app.get('/api/config', (req, res) => {
