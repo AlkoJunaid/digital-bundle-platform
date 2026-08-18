@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Bundle Store</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Digital Bundle Store</h1>
+    <p id="mode-banner" class="banner">Loading...</p>
+  </header>
+
+  <main>
+    <section id="catalog" class="catalog"></section>
+
+    <aside class="cart">
+      <h2>Your Cart</h2>
+      <ul id="cart-items"></ul>
+      <p class="total">Total: $<span id="cart-total">0.00</span></p>
+
+      <div id="phone-fields" class="phone-fields" style="display:none;">
+        <label>Top-up recipient phone number</label>
+        <div class="phone-row">
+          <input id="phone-country-code" type="text" placeholder="+960" maxlength="5" />
+          <input id="phone-number" type="text" placeholder="7712345" />
+        </div>
+      </div>
+
+      <div id="paypal-button-container"></div>
+      <p id="result" class="result"></p>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
